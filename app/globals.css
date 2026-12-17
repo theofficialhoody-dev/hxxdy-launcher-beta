@@ -1,0 +1,505 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --animate-kenburns: kenburns 14s ease-out forwards;
+  --animate-slide-progress: slide-progress 9s linear forwards;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.tv-menu-focus button,
+.tv-menu-focus input {
+  scroll-margin: 20px;
+}
+
+.tv-menu-focus button:focus-visible {
+  outline: none;
+}
+
+@keyframes tv-tile-float {
+  0%, 100% {
+    transform: translateY(-4px) scale(1.12);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.13);
+  }
+}
+
+.animate-tv-tile-float {
+  animation: tv-tile-float 1.8s ease-in-out infinite;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale3d(1.02, 1.02, 1) translateZ(0);
+  }
+  to {
+    transform: scale3d(1.07, 1.07, 1) translateZ(0);
+  }
+}
+
+@keyframes slide-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+
+@keyframes tv-flow {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/*
+ * The orbiting bloom is a rotation, not a gradient redraw: the conic gradient sits on a layer that is
+ * oversized past the surface's diagonal and then spun with `transform`, so frames only composite.
+ * Animating the gradient angle (registered custom property) repainted the whole layer every frame,
+ * which is what made the shelves stutter on the Cortex-A55.
+ */
+@keyframes tv-ring-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/*
+ * 1.5px STATIC gradient edge. It is painted BEHIND the opaque surface and overhangs it by 1.5px, so
+ * only the hairline shows: neither mask form clips on this box's WebView (the standard
+ * `mask` / `mask-composite: exclude` pair leaves both layers opaque, and the legacy -webkit pair does
+ * the same), so the band is produced geometrically instead. The wrapper is a sibling INSIDE the
+ * card/button container, never a static stage layer, so it tracks the card's scale, tilt and spring.
+ * The gradient is fixed: the rotating layer it used to carry re-rasterized a full-surface layer on
+ * every frame of a carousel spring, and the static diagonal reads the same at rest.
+ */
+/*
+ * One merged border layer: the Google TV opacity pulse now lives directly on the single conic border.
+ * Only opacity animates, so frames stay GPU-composited, and focused cards no longer promote a second
+ * full-card overlay layer just for the highlight hairline.
+ */
+.tv-conic-border {
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  transform: translateZ(0);
+  will-change: opacity;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.85) 0%,
+    var(--tv-accent, #38bdf8) 45%,
+    var(--tv-accent-2, #6366f1) 75%,
+    rgba(255, 255, 255, 0.85) 100%
+  );
+  animation: tv-border-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes tv-border-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.38;
+  }
+}
+
+/*
+ * Diffused conic halo behind an opaque surface - the ORIGINAL bloom. A built-in `filter: blur()` around a
+ * conic gradient that fades out at both ends, so the sweep reads as a band of light travelling around the
+ * card instead of a solid outline. The angle rides `--tv-grad-angle` (registered at the end of this file),
+ * and every call site keeps its own blade via `--tv-halo-blur` / `--tv-halo-spread`.
+ *
+ * STATIC at rest: there is no `animation` on the base rule, so a focused card that is merely sitting
+ * there paints once. The orbit and the pulse are attached ONLY under `[data-tv-pressed='true']`.
+ */
+.tv-halo-glow {
+  --tv-halo-rest: clamp(0.50, calc(0.78 * var(--tv-glow-scale, 1)), 0.96);
+  position: absolute;
+  inset: var(--tv-halo-spread, -3px);
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  background: conic-gradient(
+    from var(--tv-grad-angle, 0deg) at 50% 50%,
+    transparent 0deg,
+    var(--tv-accent, #38bdf8) 70deg,
+    var(--tv-accent-2, #6366f1) 185deg,
+    var(--tv-accent, #38bdf8) 280deg,
+    transparent 340deg,
+    transparent 360deg
+  );
+  filter: blur(calc(var(--tv-halo-blur, 11px) * 1.08));
+  opacity: var(--tv-halo-rest);
+  /* The reference build's own hint: the animated property is the registered background angle. */
+  will-change: background;
+}
+
+/*
+ * Press only: the band sweeps while the same layer grows and brightens, then holds. `tv-halo-pulse` is
+ * timed to the launcher's PRESS_SURGE_MS, and both keyframes stay cheap (an angle and a transform).
+ */
+.tv-halo-glow[data-tv-pressed='true'] {
+  animation:
+    tv-border-spin 4.2s linear infinite,
+    tv-halo-pulse 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes tv-halo-pulse {
+  0% {
+    opacity: var(--tv-halo-rest);
+    transform: scale(1) translateZ(0);
+  }
+  55% {
+    opacity: clamp(0.78, var(--tv-glow-scale, 1), 1);
+    transform: scale(var(--tv-aura-mid, 1.038)) translateZ(0);
+  }
+  100% {
+    opacity: clamp(0.8, var(--tv-glow-scale, 1), 1);
+    transform: scale(var(--tv-aura-grow, 1.045)) translateZ(0);
+  }
+}
+
+/*
+ * STATIC gradient fill for progress bars and pagination dots: one fixed gradient, no filter and no
+ * animation, so a bar that only changes width never keeps a blurred or self-animating layer alive.
+ */
+.tv-static-fill {
+  background: linear-gradient(
+    90deg,
+    var(--tv-accent, #38bdf8) 0%,
+    var(--tv-accent-2, #6366f1) 100%
+  );
+}
+
+/* Same static gradient as a bloom behind a small surface (the Theme Studio swatch). Its box is tiny, so the
+   filter is a couple of pixels; it stays dim because it marks a selection, it does not compete with it. */
+.tv-static-glow {
+  position: absolute;
+  inset: calc(var(--tv-halo-spread, -2px) + var(--tv-halo-tighten, 1px));
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  transform: translateZ(0);
+  background: linear-gradient(
+    135deg,
+    var(--tv-accent, #38bdf8) 0%,
+    var(--tv-accent-2, #6366f1) 100%
+  );
+  filter: blur(calc(var(--tv-halo-blur, 5px) * var(--tv-halo-soften, 0.62)));
+  opacity: clamp(0.24, calc(0.46 * var(--tv-glow-scale, 1)), 0.58);
+}
+
+/* 400% wide track of 200% tiles: translating by one tile (50%) loops seamlessly. */
+.tv-flow-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 400%;
+  background: linear-gradient(
+    90deg,
+    var(--tv-accent, #38bdf8) 0%,
+    var(--tv-accent-2, #6366f1) 50%,
+    var(--tv-accent, #38bdf8) 100%
+  );
+  background-size: 50% 100%;
+  /* Static until the control says it is focused (FlowFill writes the attribute): an unfocused track is
+     just a gradient, so it never keeps a promoted, self-invalidating layer alive. Screens paused outright
+     are additionally frozen by the `[data-tv-paused]` rule below. */
+  will-change: auto;
+}
+
+.tv-flow-track[data-tv-flow-active='true'] {
+  will-change: transform;
+  animation: tv-flow 2.6s linear infinite;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kenburns,
+  .tv-conic-border,
+  .tv-halo-glow,
+  .tv-halo-glow[data-tv-pressed='true'],
+  .tv-static-glow,
+  .tv-flow-track,
+  .tv-flow-track[data-tv-flow-active='true'] {
+    animation: none;
+  }
+}
+
+/* Freezes (not resets) looping animations that are hidden or covered, so the GPU/main thread aren't repainting them. */
+[data-tv-paused] *,
+[data-tv-paused] {
+  animation-play-state: paused !important;
+}
+
+/* Cortex-A55 / Mali: backdrop blur forces offscreen passes every frame, so glass surfaces rely on translucent fills instead. */
+[class*='backdrop-blur'] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/*
+ * UI graphics quality tiers. The launcher resolves one tier at startup (RAM total, Android's low-RAM
+ * flag, API level) plus the settings override and marks its root with data-quality.
+ *
+ * MEDIUM is the Onn 4K Plus tier and keeps all visual effects; Continue artwork is requested at
+ * smaller sizes than HIGH. The native artwork pipeline still caps decoded backdrops at 1280px.
+ *
+ * LOW is the only tier that drops decoration, and only for a device flagged low-RAM / under 1.5GB or
+ * a manual Low pick. Modals write their theme vars inline, hence the .tv-menu-focus !important rule.
+ */
+
+[data-quality='low'] {
+  --tv-glass: #0b0d11 !important;
+  --tv-surface: #0b0d11 !important;
+  --tv-surface-elevated: #161a22 !important;
+  --tv-glass-border: rgba(255, 255, 255, 0.1) !important;
+  --tv-glow-scale: 0 !important;
+}
+
+[data-quality='low'] .tv-menu-focus {
+  --tv-glass: #0b0d11 !important;
+  --tv-surface: #0b0d11 !important;
+  --tv-surface-elevated: #161a22 !important;
+  --tv-glass-border: rgba(255, 255, 255, 0.1) !important;
+  --tv-glow-scale: 0 !important;
+}
+
+/* LOW trades every decorative layer for composite-only frames; border/ring focus styles stay. */
+[data-quality='low'] .tv-conic-border {
+  display: none;
+  animation: none !important;
+}
+
+/* The halo is a spinning conic child under a masked bloom, and the static glow is a softened layer, so LOW drops both. */
+[data-quality='low'] .tv-halo-glow,
+[data-quality='low'] .tv-static-glow {
+  display: none;
+}
+
+[data-quality='low'] [class*='drop-shadow'] {
+  filter: none !important;
+}
+
+[data-quality='low'] [class*='transition-[transform,box-shadow]'] {
+  transition-property: transform !important;
+}
+
+[data-quality='low'] .animate-kenburns {
+  animation: none !important;
+}
+
+[data-quality='low'] .tv-flow-track {
+  animation: none !important;
+}
+
+[data-quality='low'] [class*='shadow-['] {
+  box-shadow: none !important;
+}
+
+[data-quality='low'] .tv-menu-focus > div {
+  box-shadow: none !important;
+}
+
+/*
+ * Native live wallpaper. The shell decodes the video on a SurfaceView behind the window, so while the
+ * wallpaper is on screen the page has to be see-through for it to show at all. This is an attribute
+ * rather than the default because every other state (hero art, shelves, modals, immersive stage) must
+ * stay opaque: there the page is the only thing painting, and a transparent page would show the
+ * desktop behind the window.
+ */
+html[data-native-video='true'],
+html[data-native-video='true'] body,
+html[data-native-video='true'] main {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Registered so the bloom angle interpolates instead of stepping between 0deg and 360deg. */
+@property --tv-grad-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* Rotating the registered angle is what sweeps the bloom while it is pressed. */
+@keyframes tv-border-spin {
+  to {
+    --tv-grad-angle: 360deg;
+  }
+}
